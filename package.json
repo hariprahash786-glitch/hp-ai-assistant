@@ -1,0 +1,16 @@
+{
+  "name": "hp-ai-assistant-backend",
+  "version": "7.0.0",
+  "private": true,
+  "description": "HP AI Assistant v7.0 - multi-purpose personal AI companion backend. Zero external dependencies (Node built-ins only).",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node ../tests/run-tests.js",
+    "generate-vapid": "node generate-vapid.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1716">
+<meta name="description" content="HP AI Assistant v7.1 — hybrid offline + online personal AI voice companion with Smart Router">
+<title>HP AI Assistant v7.1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HP AI">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginOverlay" class="overlay" hidden>
+  <div class="card login-card">
+    <h2>🔐 HP AI Assistant</h2>
+    <p class="muted">This backend is password protected. Enter your app password.</p>
+    <input type="password" id="loginPassword" placeholder="App password" autocomplete="current-password">
+    <button class="primary" id="loginBtn" type="button">Login</button>
+    <p class="warn" id="loginError" hidden></p>
+  </div>
+</div>
+
+<div id="approvalOverlay" class="overlay" hidden>
+  <div class="card login-card">
+    <h2>⚠️ Approval needed</h2>
+    <p id="approvalText" class="muted"></p>
+    <p class="muted small">Sensitive actions never run automatically. Even after approval, HP cannot move money, send messages or change accounts — no such integration is connected. It will only record your instruction.</p>
+    <div class="row">
+      <button class="primary" id="approvalYes" type="button">Approve &amp; record</button>
+      <button id="approvalNo" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<main class="app-shell">
+  <header class="header">
+    <div>
+      <p class="eyebrow">PERSONAL AI COMPANION</p>
+      <h1>HP <span class="version">v7.1</span></h1>
+      <p class="sub" id="greeting">Ask, talk, remember.</p>
+    </div>
+    <div class="header-actions">
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="iconbtn" id="notifyBtn" type="button">Enable alerts</button>
+      <button class="iconbtn" id="clearBtn" type="button">Clear</button>
+    </div>
+  </header>
+
+  <div id="privacyBanner" class="privacy-banner" role="alert" hidden>
+    <span>🔒 <strong>Offline Privacy Mode: LOCAL-ONLY.</strong> Cloud AI, live research and backend AI calls are blocked. Everything stays on this device.</span>
+    <button id="privacyOffBtn" type="button">Turn off</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Main sections">
+    <button class="tab active" data-tab="talk" type="button">🎙️ Talk</button>
+    <button class="tab" data-tab="voices" type="button">🗣️ Voices</button>
+    <button class="tab" data-tab="agents" type="button">🤖 Agents</button>
+    <button class="tab" data-tab="memory" type="button">🧠 Memory</button>
+    <button class="tab" data-tab="tasks" type="button">✅ Tasks</button>
+    <button class="tab" data-tab="images" type="button">🖼️ Images</button>
+    <button class="tab" data-tab="diagnostics" type="button">🩺 Diagnostics</button>
+    <button class="tab" data-tab="settings" type="button">⚙️ Settings</button>
+  </nav>
+
+  <!-- TALK -->
+  <section id="tab-talk" class="tabpage">
+    <div class="modes" id="modeChips" aria-label="Assistant modes"></div>
+    <div class="hybrid-bar" role="status" aria-live="polite">
+      <span id="netStatus">🌐 Checking connection…</span>
+      <span id="activeBrain">Engine: checking…</span>
+      <span id="activeModel">Model: none downloaded</span>
+      <span id="routerLatency">Latency: not measured yet</span>
+      <span id="langDetect">Language: auto (English / Tamil)</span>
+      <span id="fallbackReason" hidden></span>
+    </div>
+    <div class="router-row" role="group" aria-label="Smart Router brain mode">
+      <span class="router-label">Smart Router:</span>
+      <button class="router-btn" data-brain="auto" type="button" aria-pressed="true">🤖 Auto</button>
+      <button class="router-btn" data-brain="offline" type="button" aria-pressed="false">📴 Offline</button>
+      <button class="router-btn" data-brain="online" type="button" aria-pressed="false">☁️ Online</button>
+      <button class="router-btn privacy-btn" id="privacyToggleBtn" type="button" aria-pressed="false">🔒 Privacy: OFF</button>
+    </div>
+    <p class="muted small" id="routerReason">Router reason: checking…</p>
+    <section class="hero" aria-label="Assistant status">
+      <div class="orb-wrap" aria-hidden="true">
+        <div class="orb idle" id="orb"></div>
+        <div class="orb-core"><span id="orbLabel">HP</span><span class="orb-bars" id="orbBars"><i></i><i></i><i></i><i></i><i></i></span></div>
+      </div>
+      <canvas id="micCanvas" width="260" height="36" aria-hidden="true"></canvas>
+      <div class="state" id="stateLabel" role="status" aria-live="polite">Tap to talk</div>
+      <p class="interim" aria-live="polite"><span class="partial-label">Partial transcript: </span><span id="interimText"></span></p>
+      <div class="mic-row">
+        <button class="mic" id="micBtn" type="button" aria-label="Start voice input" aria-pressed="false"><span id="micIcon">🎙️</span></button>
+        <button class="pill" id="continuousBtn" type="button" aria-pressed="false">🔁 Continuous talk: OFF</button>
+        <button class="pill" id="pauseSpeakBtn" type="button">⏸ Pause voice</button>
+        <button class="pill" id="resumeSpeakBtn" type="button">▶ Resume voice</button>
+        <button class="pill" id="stopSpeakBtn" type="button">⏹ Stop voice</button>
+        <button class="pill" id="stopGenBtn" type="button" hidden>⏹ Stop generating</button>
+      </div>
+      <p class="warn" id="unsupportedWarn" role="alert" hidden>Voice recognition is not supported in this browser. You can still type. On iPhone, try Safari; support varies by iOS version.</p>
+      <p class="warn" id="micErrorWarn" role="alert" hidden></p>
+    </section>
+
+    <section class="quick-section" aria-label="Quick commands">
+      <div class="section-title">Quick commands · <span id="modeName">Companion</span> mode</div>
+      <div class="chips" id="quickChips"></div>
+    </section>
+
+    <div class="row search-row">
+      <input type="search" id="historySearch" placeholder="Search conversation history…">
+      <button id="historySearchBtn" type="button">Search</button>
+    </div>
+    <section class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation transcript">
+      <p class="empty" id="emptyMsg">Say something, or choose a quick command.<br>Try: “Plan my day” · “Research artificial intelligence” · “Remind me to drink water in 30 minutes”</p>
+    </section>
+    <details class="trace-box"><summary>Agent trace &amp; verification</summary><pre id="traceText">No request yet.</pre></details>
+
+    <form id="textForm" class="composer">
+      <label class="sr-only" for="textInput">Type a message</label>
+      <textarea id="textInput" placeholder="Type a message… (paste CSV data to analyse it)" rows="1" maxlength="20000"></textarea>
+      <button type="submit" class="send" aria-label="Send message">➤</button>
+    </form>
+    <footer class="footer">
+      <span id="brainLabel">Offline fallback engine — not an LLM</span>
+      <span id="serviceStatus" class="status-dot"><i></i> Checking service…</span>
+    </footer>
+  </section>
+
+  <!-- VOICES -->
+  <section id="tab-voices" class="tabpage" hidden>
+    <h2>🗣️ Voice Settings</h2>
+    <div class="card">
+      <h3>Default AI Voice</h3>
+      <label>Voice <select id="voiceSelect"></select></label>
+      <label>Language
+        <select id="langSelect">
+          <option value="auto">Auto (English / Tamil)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="ta-IN">Tamil (தமிழ்)</option>
+        </select>
+      </label>
+      <label>Speed <input type="range" id="rateRange" min="0.5" max="1.8" step="0.05" value="1"> <span id="rateVal">1.00×</span></label>
+      <label>Pitch <input type="range" id="pitchRange" min="0.5" max="1.8" step="0.05" value="1"> <span id="pitchVal">1.00</span></label>
+      <label>Volume <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="1"> <span id="volumeVal">100%</span></label>
+      <div class="row">
+        <button class="primary" id="previewVoiceBtn" type="button">▶ Preview voice</button>
+        <button id="refreshVoicesBtn" type="button">Refresh voice list</button>
+      </div>
+      <div class="row">
+        <button id="pauseSpeakBtn2" type="button">⏸ Pause speaking</button>
+        <button id="resumeSpeakBtn2" type="button">▶ Resume speaking</button>
+        <button id="stopSpeakBtn2" type="button">⏹ Stop speaking</button>
+      </div>
+      <p class="muted small" id="voiceLangDetect">Detected language: none yet (auto-detect English / Tamil).</p>
+      <p class="muted small" id="voicePartial">Partial transcript: —</p>
+      <h4>🎙️ Voice conversation history</h4>
+      <div id="voiceHistory"><p class="muted">No voice turns yet. Tap the mic on the Talk tab.</p></div>
+      <div class="row"><button id="voiceHistoryClearBtn" type="button">Clear voice history</button></div>
+      <p class="muted small" id="voiceNote">Voices come from your device/browser. Tamil voice availability depends on your phone.</p>
+      <p class="muted small">📴 Offline voice packs: on Android, open <strong>Settings → General management / System → Languages → Speech recognition / Text-to-speech → Google voice services → Offline speech recognition</strong> and download <strong>Tamil (India)</strong> + <strong>English (India)</strong>. Menu names vary by phone brand. Without the pack, Tamil voice may need internet; typing always works offline. Wake word "Hey HP" plumbing is in v7.1 (Settings toggle, OFF by default, visible notification) but the detector is NOT_CONFIGURED until a Porcupine AccessKey + "Hey HP" .ppn file or a trained openWakeWord model is supplied — see WAKE-WORD-GUIDE. Continuous talk works today.</p>
+      <div class="row"><button id="voicePackBtn" type="button">Open voice settings (Android app)</button></div>
+    </div>
+
+    <div class="card">
+      <h3>💗 Girlfriend Voice Mode</h3>
+      <p class="muted small">Upload her recorded voice (MP3/WAV) <strong>only with her explicit permission</strong>. Profile is saved, you can preview the original recording and select it as preferred. Speaking new sentences in her cloned voice needs a legitimate voice-cloning provider configured in <code>backend/.env</code> — until then HP clearly uses the default voice and never pretends it is her voice.</p>
+      <label>Her name <input type="text" id="gfName" placeholder="Profile name"></label>
+      <label>Voice recording (MP3/WAV, max 15 MB) <input type="file" id="gfFile" accept=".mp3,.wav,audio/mpeg,audio/wav"></label>
+      <label class="check"><input type="checkbox" id="gfConsent"> She gave explicit permission to create and use this voice profile.</label>
+      <label>Permission given by (her name) <input type="text" id="gfConsentName" placeholder="Her full name"></label>
+      <label>Permission date <input type="date" id="gfConsentDate"></label>
+      <button class="primary" id="gfUploadBtn" type="button">Save Girlfriend Voice profile</button>
+      <p class="warn" id="gfError" hidden></p>
+    </div>
+
+    <div class="card">
+      <h3>🎤 Personal Voice Mode</h3>
+      <p class="muted small">Upload your own recorded voice (MP3/WAV). Same honest rule: cloned speech needs a configured provider; preview and profile management work now.</p>
+      <label>Your name <input type="text" id="myName" placeholder="Profile name"></label>
+      <label>Voice recording (MP3/WAV, max 15 MB) <input type="file" id="myFile" accept=".mp3,.wav,audio/mpeg,audio/wav"></label>
+      <button class="primary" id="myUploadBtn" type="button">Save Personal Voice profile</button>
+      <p class="warn" id="myError" hidden></p>
+    </div>
+
+    <div class="card">
+      <h3>Saved voice profiles</h3>
+      <p class="muted small" id="cloningStatus">Cloning provider: checking…</p>
+      <div id="voiceProfiles"><p class="muted">No voice profiles yet.</p></div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="tab-agents" class="tabpage" hidden>
+    <h2>🤖 AI Agents &amp; Orchestrator</h2>
+    <div id="agentGrid" class="agent-grid"></div>
+    <div class="card">
+      <h3>🌐 Browser / Research Agent (read-only)</h3>
+      <label>Web page URL <input type="url" id="browserUrl" placeholder="https://example.com/article"></label>
+      <div class="row">
+        <button class="primary" id="browserFetchBtn" type="button">Fetch &amp; analyse</button>
+        <button id="browserReportBtn" type="button">Save research report</button>
+      </div>
+      <label>Compare with second URL <input type="url" id="browserUrl2" placeholder="https://another-site.com/page"></label>
+      <button id="browserCompareBtn" type="button">Compare 2 sources</button>
+      <p class="muted small">Read-only: no login, no form submit, no payment. Sensitive actions always need your approval.</p>
+      <pre id="browserResult" class="result-box">No page fetched yet.</pre>
+    </div>
+    <div class="card">
+      <h3>💻 Coding Sandbox (JavaScript)</h3>
+      <textarea id="codeInput" rows="6" spellcheck="false">console.log("Hello from HP sandbox");
+let sum = 0;
+for (let i = 1; i &lt;= 10; i++) sum += i;
+console.log("Sum 1..10 =", sum);</textarea>
+      <button class="primary" id="runCodeBtn" type="button">▶ Run safely</button>
+      <p class="muted small">Limits: 2-second timeout, no network, no files, no shell commands, limited output.</p>
+      <pre id="codeResult" class="result-box">No code run yet.</pre>
+    </div>
+    <div class="card">
+      <h3>⚙️ Background jobs &amp; execution history</h3>
+      <div class="row">
+        <button id="refreshJobsBtn" type="button">Refresh jobs</button>
+        <button id="backupBtn" type="button">Create backup now</button>
+      </div>
+      <div id="jobsList"><p class="muted">Jobs load from backend when connected.</p></div>
+      <h4>Recent executions</h4>
+      <div id="execList"><p class="muted">No executions yet.</p></div>
+    </div>
+    <div class="card">
+      <h3>📈 System monitor</h3>
+      <pre id="monitorBox" class="result-box">Checking…</pre>
+      <button id="refreshMonitorBtn" type="button">Refresh monitor</button>
+    </div>
+  </section>
+
+  <!-- MEMORY -->
+  <section id="tab-memory" class="tabpage" hidden>
+    <h2>🧠 Memory</h2>
+    <div class="card">
+      <h3>Remember something</h3>
+      <div class="row"><input type="text" id="memoryInput" placeholder="e.g. My exam is on Friday"><button class="primary" id="memoryAddBtn" type="button">Remember</button></div>
+      <label>Tag for new memory (optional) <input type="text" id="memoryTagInput" placeholder="e.g. exam, family, project"></label>
+      <p class="warn" id="memoryDupWarn" hidden></p>
+      <div class="row"><input type="search" id="memorySearch" placeholder="Search memory (TF-IDF)…"><button id="memorySearchBtn" type="button">Search</button></div>
+      <div id="memoryList"></div>
+      <div class="row">
+        <button id="memoryExportBtn" type="button">Export memory (JSON + checksum)</button>
+        <button class="danger" id="memoryClearBtn" type="button">Delete all memory</button>
+      </div>
+      <label>Restore memory from export file <input type="file" id="memoryRestoreFile" accept=".json,application/json"></label>
+      <p class="muted small" id="memoryRestoreStatus">Restore checks the file checksum before importing. Nothing is imported if the checksum does not match.</p>
+      <h4>🔒 Memory encryption</h4>
+      <label class="check"><input type="checkbox" id="memoryEncryptToggle"> Encrypt memories on this device</label>
+      <label>Passphrase <input type="password" id="memoryPassphrase" placeholder="Passphrase (never sent anywhere)" autocomplete="new-password"></label>
+      <div class="row">
+        <button id="memoryEncryptBtn" type="button">Apply encryption setting</button>
+        <button id="memoryDecryptBtn" type="button">Decrypt memories</button>
+      </div>
+      <p class="muted small" id="memoryEncryptStatus">Encryption status: checking…</p>
+    </div>
+    <div class="card">
+      <h3>📁 Project memory</h3>
+      <label>Project name <input type="text" id="projectName" placeholder="e.g. StockLens"></label>
+      <label>Note <input type="text" id="projectNote" placeholder="e.g. Viva is on Monday, port 5000"></label>
+      <button class="primary" id="projectAddBtn" type="button">Save project note</button>
+      <div id="projectList"></div>
+    </div>
+    <div class="card">
+      <h3>📝 Notes</h3>
+      <div id="notesList"></div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tab-tasks" class="tabpage" hidden>
+    <h2>✅ Tasks, Reminders &amp; Daily Plan</h2>
+    <div class="card">
+      <h3>Daily plan</h3>
+      <button class="primary" id="planBtn" type="button">🌅 Plan my day</button>
+      <pre id="planBox" class="result-box">Tap “Plan my day”.</pre>
+    </div>
+    <div class="card">
+      <h3>Tasks</h3>
+      <div class="row"><input type="text" id="taskInput" placeholder="New task…"><button class="primary" id="taskAddBtn" type="button">Add</button></div>
+      <div id="taskList"></div>
+    </div>
+    <div class="card">
+      <h3>Reminders</h3>
+      <label>Reminder <input type="text" id="reminderInput" placeholder="e.g. Call home"></label>
+      <label>When <input type="datetime-local" id="reminderWhen"></label>
+      <button class="primary" id="reminderAddBtn" type="button">Set reminder</button>
+      <div id="reminderList"></div>
+    </div>
+  </section>
+
+  <!-- IMAGES -->
+  <section id="tab-images" class="tabpage" hidden>
+    <h2>🖼️ Image Tools</h2>
+    <div class="card">
+      <h3>Pick an image</h3>
+      <p class="muted small">Local analysis runs on this device (dimensions, dominant colours, brightness). Cloud description needs a configured vision provider on your backend — if it is not configured, HP says NOT_CONFIGURED honestly.</p>
+      <label>Image file <input type="file" id="imageFile" accept="image/*"></label>
+      <img id="imagePreview" alt="Selected image preview" hidden>
+      <div class="row">
+        <button class="primary" id="imageLocalBtn" type="button">Analyse on this device</button>
+        <button id="imageCloudBtn" type="button">☁️ Describe with cloud AI</button>
+      </div>
+      <div id="imageSwatches" class="swatches" aria-label="Dominant colours"></div>
+      <pre id="imageResult" class="result-box">No image selected yet.</pre>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTICS -->
+  <section id="tab-diagnostics" class="tabpage" hidden>
+    <h2>🩺 Diagnostics</h2>
+    <div class="card">
+      <h3>Engine, model &amp; device</h3>
+      <div class="row"><button class="primary" id="diagRefreshBtn" type="button">Refresh diagnostics</button></div>
+      <pre id="diagBox" class="result-box">Tap Refresh diagnostics.</pre>
+    </div>
+    <div class="card">
+      <h3>🩺 Self-Diagnostic</h3>
+      <p class="muted small">Runs real checks on this device: native bridge, model status, permissions, storage, backend health (if configured), memory encryption, crash log. Each check shows pass / warn / fail honestly.</p>
+      <div class="row">
+        <button class="primary big-btn" id="runDiagBtn" type="button">▶ Run diagnostics</button>
+        <button id="diagExportBtn" type="button">Export diagnostic log</button>
+      </div>
+      <div id="diagChecks"><p class="muted">Not run yet.</p></div>
+    </div>
+    <div class="card">
+      <h3>🎯 AI Quality Evaluation (offline engine)</h3>
+      <p class="muted small">Runs a small built-in question set against the local engine in this browser and measures accuracy, Tamil handling, memory/context and speed. This tests the <strong>offline fallback engine — not an LLM</strong> — results are measured on this device, not a general AI benchmark.</p>
+      <div class="row"><button class="primary big-btn" id="runEvalBtn" type="button">▶ Run evaluation</button></div>
+      <pre id="evalBox" class="result-box">Not run yet.</pre>
+      <div id="evalList"></div>
+    </div>
+    <div class="card">
+      <h3>💾 Recovery: app-state backup</h3>
+      <p class="muted small">Full local app state (tasks, reminders, memories, notes, projects, history, settings) as one JSON file with a SHA-256 checksum. Restore validates the checksum before replacing anything.</p>
+      <div class="row">
+        <button class="primary" id="appBackupBtn" type="button">Export app-state backup</button>
+      </div>
+      <label>Restore app state from backup file <input type="file" id="appRestoreFile" accept=".json,application/json"></label>
+      <p class="muted small" id="appRestoreStatus">Nothing restored yet.</p>
+    </div>
+    <div class="card">
+      <h3>🔐 Permission audit</h3>
+      <p class="muted small">Real states from this browser/app. “Request” buttons use the real permission prompt; you can also change permissions in your browser or phone settings.</p>
+      <div id="permissionList"><p class="muted">Tap Refresh diagnostics to audit permissions.</p></div>
+      <div class="row"><button id="permissionRefreshBtn" type="button">Re-check permissions</button></div>
+    </div>
+    <div class="card">
+      <h3>🤖 Agent activity history</h3>
+      <div id="agentActivityList"><p class="muted">No agent activity yet this session.</p></div>
+      <div class="row"><button id="agentActivityRefreshBtn" type="button">Refresh agent activity</button></div>
+    </div>
+    <div class="card">
+      <h3>🐞 Crash / error log (this device)</h3>
+      <p class="muted small">Errors are captured locally in your browser storage. They are sent to your backend only when you tap “Report to backend”.</p>
+      <div id="errorLogList"><p class="muted">No errors captured.</p></div>
+      <div class="row">
+        <button id="errorExportBtn" type="button">Export error log</button>
+        <button id="errorReportBtn" type="button">Report to backend</button>
+        <button class="danger" id="errorClearBtn" type="button">Clear error log</button>
+      </div>
+      <p class="muted small" id="errorReportStatus"></p>
+      <h4>Native crash log (Android app)</h4>
+      <pre id="nativeCrashBox" class="result-box">Native crash log: checking…</pre>
+      <div class="row">
+        <button id="nativeCrashRefreshBtn" type="button">Refresh native crash log</button>
+        <button class="danger" id="nativeCrashClearBtn" type="button">Clear native crash log</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>✅ Feature Verification Dashboard</h3>
+      <p class="muted small">Generated from the real test run (Ed25519-signed results file shipped with the app — not hand-typed). NOT_RUN items need your phone or API keys. Verify on a computer: <code>node tests/verify-verification.js</code></p>
+      <div class="row"><button class="primary" id="verifyLoadBtn" type="button">Load verification results</button></div>
+      <div id="verifyBox"><p class="muted">Not loaded yet.</p></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tabpage" hidden>
+    <h2>⚙️ Settings</h2>
+    <div class="card">
+      <label>Your name <input type="text" id="settingName" placeholder="Hari"></label>
+      <label>Theme
+        <select id="settingTheme"><option value="dark">Dark</option><option value="light">Light</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="settingSpeak" checked> Speak replies aloud</label>
+      <label class="check"><input type="checkbox" id="settingContinuous"> Continuous talk by default</label>
+      <label class="check"><input type="checkbox" id="wakeWordToggle"> 🎙️ Wake word "Hey HP" (OFF by default)</label>
+      <p class="muted small" id="wakeWordStatus">Wake word: checking…</p>
+      <div class="row"><button id="wakeBatteryBtn" type="button">Battery settings (wake word)</button></div>
+      <button class="primary" id="settingsSaveBtn" type="button">Save settings</button>
+    </div>
+
+    <div class="card" id="offlineAiCard">
+      <h3>📴 Offline AI &amp; Hybrid Mode (v7.1)</h3>
+      <p class="muted small">Auto switches between cloud AI (online), live research, the downloaded on-device model and the offline fallback engine. The active brain is always shown on the Talk tab. Nothing is faked: no model is bundled in the APK.</p>
+      <label>Brain mode
+        <select id="brainMode">
+          <option value="auto">Auto (recommended)</option>
+          <option value="offline">Offline AI only (no internet use)</option>
+          <option value="online">Online AI (cloud + research)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="privacyModeToggle"> 🔒 Offline Privacy Mode (LOCAL-ONLY: no cloud AI, no live research, no backend AI calls)</label>
+      <pre id="hybridBox" class="result-box">Checking…</pre>
+      <h4>📴 Offline AI dashboard</h4>
+      <pre id="offlineDash" class="result-box">Checking…</pre>
+      <p class="muted small" id="deviceProfileLine">Device profile: checking…</p>
+      <h4>🧠 On-device model download manager (LiteRT-LM)</h4>
+      <p class="muted small">Models download to this phone only, after a RAM/storage check. On-device LLM needs a <strong>64-bit ARM (arm64-v8a)</strong> phone — no 32-bit phones or emulators. Test with the <strong>small model first</strong> (Qwen3 0.6B); if the RAM check refuses a large model, that is correct honest behaviour, not a bug. Inference status stays <strong>NOT_RUN</strong> until a model is downloaded and the LiteRT-LM runtime runs it on this device.</p>
+      <div id="modelList"></div>
+      <h4>🧠 On-device LLM runtime</h4>
+      <pre id="llmStatusBox" class="result-box">Local LLM status: checking…</pre>
+      <div class="row">
+        <button id="llmStatusBtn" type="button">Refresh LLM status</button>
+        <button id="llmUnloadBtn" type="button">Unload local model</button>
+        <button id="llmStopBtn" type="button">Stop local generation</button>
+      </div>
+      <pre id="deviceBox" class="result-box">Device check: tap Refresh.</pre>
+      <div class="row">
+        <button id="deviceRefreshBtn" type="button">Refresh device check</button>
+        <button id="exportChatBtn" type="button">Export conversation</button>
+      </div>
+      <h4>📊 Performance &amp; storage monitor</h4>
+      <pre id="perfBox" class="result-box">—</pre>
+      <h4>🛡️ Privacy &amp; permissions</h4>
+      <pre id="privacyBox" class="result-box">—</pre>
+      <h4>❓ Offline Help Center</h4>
+      <div id="helpList"></div>
+    </div>
+    <div class="card">
+      <h3>☁️ Cloud backend (optional)</h3>
+      <p class="muted small">Leave empty to use this device / laptop server. After deploying your backend (see DEPLOYMENT-GUIDE), paste its HTTPS address here so the phone app uses cloud AI without your laptop. Never paste API keys here — keys stay in backend <code>.env</code>.</p>
+      <label>Backend URL <input type="url" id="backendUrl" placeholder="https://your-hp-backend.example.com"></label>
+      <div class="row">
+        <button class="primary" id="backendSaveBtn" type="button">Save &amp; test backend</button>
+        <button id="backendClearBtn" type="button">Use this device only</button>
+      </div>
+      <p class="muted small" id="backendStatus">Backend: checking…</p>
+      <h4>☁️ Online AI dashboard</h4>
+      <div class="row"><button id="cloudHealthBtn" type="button">Check cloud health</button></div>
+      <pre id="cloudHealthBox" class="result-box">Cloud health not checked yet. This calls your backend /api/cloud/health and shows the real result.</pre>
+    </div>
+    <div class="card">
+      <h3>ℹ️ About &amp; honest status</h3>
+      <pre id="aboutBox" class="result-box">HP AI Assistant v7.1</pre>
+      <button id="logoutBtn" type="button">Logout (deployed backend)</button>
+    </div>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="offline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

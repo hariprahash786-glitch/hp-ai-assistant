@@ -1,0 +1,62 @@
+# HP AI Voice Assistant v7.0 - Render Blueprint
+# WARNING: Render free tier sleeps when idle and its disk is not persistent.
+# SQLite/JSON data and uploaded voice files can be lost on redeploy/restart.
+# Keep backups, or use a persistent disk / VPS. See DEPLOYMENT-GUIDE.md.
+# Set secret values in the Render dashboard (Environment), never in this file.
+
+services:
+  - type: web
+    name: hp-ai-assistant
+    runtime: node
+    plan: free
+    buildCommand: echo "Zero external dependencies - nothing to build"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      # PORT is provided by Render automatically - do not set it here.
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      # Required for a public backend - set in Render dashboard:
+      - key: APP_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      # Optional AI (your own keys, set in Render dashboard):
+      - key: AI_PROVIDER
+        sync: false
+      - key: ABLITERATION_API_KEY
+        sync: false
+      - key: ABLITERATION_MODEL
+        sync: false
+      - key: ABLITERATION_API_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_API_URL
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      # Optional voice cloning provider + encryption:
+      - key: VOICE_PROVIDER_API_KEY
+        sync: false
+      - key: VOICE_PROVIDER_API_URL
+        sync: false
+      - key: VOICE_PROVIDER_VOICE_ID
+        sync: false
+      - key: VOICE_ENCRYPTION_KEY
+        sync: false
+      # Optional Web Push:
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false

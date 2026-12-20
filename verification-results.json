@@ -1,0 +1,2341 @@
+{
+  "app": "HP AI Assistant",
+  "version": "7.1",
+  "generatedAt": "2026-12-20T20:07:20.678Z",
+  "generator": "tests/generate-verification.js",
+  "totals": {
+    "tests": 362,
+    "passed": 362,
+    "failed": 0,
+    "testExitCode": 0,
+    "evalExitCode": 0,
+    "testMs": 9674
+  },
+  "evalSummary": "keyword 80% | grounded 100% | ungrounded-honest 100% | context 100% | Tamil 100% | avg offline 9.3 ms/answer | mock-cloud keyword 80% (labelled mock)",
+  "modules": [
+    {
+      "module": "Core engine + 12 agents",
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Offline fallback engine + tools",
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Smart AI Router / hybrid switching",
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Model manager (Range/hash/state)",
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Encrypted memory",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Voice helpers (language/TTS settings)",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Image intelligence (local)",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Device profiles LOW/HIGH",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Diagnostics + recovery + privacy",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "AI quality evaluation harness",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Frontend/PWA/Android static",
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "Backend API + auth + security",
+      "tests": 114,
+      "passed": 114,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "v7.1 on-device LLM prompt/router",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "v7.1 cloud deployability",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "status": "PASSED"
+    },
+    {
+      "module": "v7.1 wake word plumbing (detector NOT_CONFIGURED)",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "status": "PASSED"
+    }
+  ],
+  "notRun": [
+    {
+      "module": "On-device LiteRT-LM inference (real phone)",
+      "status": "NOT_RUN",
+      "reason": "Runtime bundled + compile-linked; ARM64 inference needs Hari's phone + downloaded model."
+    },
+    {
+      "module": "Cloud LLM live provider",
+      "status": "NOT_RUN",
+      "reason": "NOT_CONFIGURED until Hari's API key + Render deploy; mock-tested only."
+    },
+    {
+      "module": "Tamil/English voice on device",
+      "status": "NOT_RUN",
+      "reason": "Native STT/TTS implemented; needs phone + offline voice packs."
+    },
+    {
+      "module": "APK install + first launch on device",
+      "status": "NOT_RUN",
+      "reason": "APK signed/verified here; install needs Hari's phone."
+    },
+    {
+      "module": "Voice cloning provider",
+      "status": "NOT_RUN",
+      "reason": "NOT_CONFIGURED; consent-gated profiles only, no fake cloning."
+    },
+    {
+      "module": "Wake word Hey HP detection",
+      "status": "NOT_RUN",
+      "reason": "Plumbing implemented; detector NOT_CONFIGURED until Porcupine AccessKey+.ppn or trained openWakeWord model supplied (WAKE-WORD-GUIDE.md)."
+    },
+    {
+      "module": "Deployed Render backend live URL",
+      "status": "NOT_RUN",
+      "reason": "Guide + test-deployed-url.js ready; Hari must upload flat zip + deploy. Cold start 30-60s on free tier."
+    }
+  ],
+  "tests": [
+    {
+      "id": "T001",
+      "section": "Core engine",
+      "name": "version 7.1",
+      "status": "PASSED"
+    },
+    {
+      "id": "T002",
+      "section": "Core engine",
+      "name": "6 modes",
+      "status": "PASSED"
+    },
+    {
+      "id": "T003",
+      "section": "Core engine",
+      "name": "12 agents",
+      "status": "PASSED"
+    },
+    {
+      "id": "T004",
+      "section": "Core engine",
+      "name": "Tamil detection",
+      "status": "PASSED"
+    },
+    {
+      "id": "T005",
+      "section": "Core engine",
+      "name": "English detection",
+      "status": "PASSED"
+    },
+    {
+      "id": "T006",
+      "section": "Core engine",
+      "name": "calculator",
+      "status": "PASSED"
+    },
+    {
+      "id": "T007",
+      "section": "Core engine",
+      "name": "calculator rejects code",
+      "status": "PASSED"
+    },
+    {
+      "id": "T008",
+      "section": "Core engine",
+      "name": "CSV analysis mean",
+      "status": "PASSED"
+    },
+    {
+      "id": "T009",
+      "section": "Core engine",
+      "name": "reminder parse",
+      "status": "PASSED"
+    },
+    {
+      "id": "T010",
+      "section": "Core engine",
+      "name": "sensitive financial",
+      "status": "PASSED"
+    },
+    {
+      "id": "T011",
+      "section": "Core engine",
+      "name": "sensitive communication",
+      "status": "PASSED"
+    },
+    {
+      "id": "T012",
+      "section": "Core engine",
+      "name": "not sensitive normal",
+      "status": "PASSED"
+    },
+    {
+      "id": "T013",
+      "section": "Core engine",
+      "name": "TF-IDF ranking",
+      "status": "PASSED"
+    },
+    {
+      "id": "T014",
+      "section": "Core engine",
+      "name": "time intent",
+      "status": "PASSED"
+    },
+    {
+      "id": "T015",
+      "section": "Core engine",
+      "name": "task agent action",
+      "status": "PASSED"
+    },
+    {
+      "id": "T016",
+      "section": "Core engine",
+      "name": "memory agent",
+      "status": "PASSED"
+    },
+    {
+      "id": "T017",
+      "section": "Core engine",
+      "name": "memory recall TF-IDF",
+      "status": "PASSED"
+    },
+    {
+      "id": "T018",
+      "section": "Core engine",
+      "name": "project memory",
+      "status": "PASSED"
+    },
+    {
+      "id": "T019",
+      "section": "Core engine",
+      "name": "daily plan",
+      "status": "PASSED"
+    },
+    {
+      "id": "T020",
+      "section": "Core engine",
+      "name": "research agent (mock source)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T021",
+      "section": "Core engine",
+      "name": "coding agent snippet",
+      "status": "PASSED"
+    },
+    {
+      "id": "T022",
+      "section": "Core engine",
+      "name": "mode switch",
+      "status": "PASSED"
+    },
+    {
+      "id": "T023",
+      "section": "Core engine",
+      "name": "approval gate blocks",
+      "status": "PASSED"
+    },
+    {
+      "id": "T024",
+      "section": "Core engine",
+      "name": "approved still no fake execution",
+      "status": "PASSED"
+    },
+    {
+      "id": "T025",
+      "section": "Core engine",
+      "name": "multi-step delegation+verification",
+      "status": "PASSED"
+    },
+    {
+      "id": "T026",
+      "section": "Core engine",
+      "name": "data agent calc",
+      "status": "PASSED"
+    },
+    {
+      "id": "T027",
+      "section": "Core engine",
+      "name": "greeting personalised",
+      "status": "PASSED"
+    },
+    {
+      "id": "T028",
+      "section": "v6 offline engine",
+      "name": "fallback labelled not LLM",
+      "status": "PASSED"
+    },
+    {
+      "id": "T029",
+      "section": "v6 offline engine",
+      "name": "model catalog has 2 verified models",
+      "status": "PASSED"
+    },
+    {
+      "id": "T030",
+      "section": "v6 offline engine",
+      "name": "catalog urls https litertlm",
+      "status": "PASSED"
+    },
+    {
+      "id": "T031",
+      "section": "v6 offline engine",
+      "name": "compat ok high-end",
+      "status": "PASSED"
+    },
+    {
+      "id": "T032",
+      "section": "v6 offline engine",
+      "name": "compat blocked low storage",
+      "status": "PASSED"
+    },
+    {
+      "id": "T033",
+      "section": "v6 offline engine",
+      "name": "compat blocked low RAM gemma",
+      "status": "PASSED"
+    },
+    {
+      "id": "T034",
+      "section": "v6 offline engine",
+      "name": "compat unknown not fake-pass",
+      "status": "PASSED"
+    },
+    {
+      "id": "T035",
+      "section": "v6 offline engine",
+      "name": "compat blocked 32-bit",
+      "status": "PASSED"
+    },
+    {
+      "id": "T036",
+      "section": "v6 offline engine",
+      "name": "download progress",
+      "status": "PASSED"
+    },
+    {
+      "id": "T037",
+      "section": "v6 offline engine",
+      "name": "verify model size ok",
+      "status": "PASSED"
+    },
+    {
+      "id": "T038",
+      "section": "v6 offline engine",
+      "name": "verify model truncated rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T039",
+      "section": "v6 hybrid switching",
+      "name": "auto online+cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T040",
+      "section": "v6 hybrid switching",
+      "name": "auto online no key",
+      "status": "PASSED"
+    },
+    {
+      "id": "T041",
+      "section": "v6 hybrid switching",
+      "name": "auto offline model ready",
+      "status": "PASSED"
+    },
+    {
+      "id": "T042",
+      "section": "v6 hybrid switching",
+      "name": "auto offline fallback",
+      "status": "PASSED"
+    },
+    {
+      "id": "T043",
+      "section": "v6 hybrid switching",
+      "name": "offline mode ignores cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T044",
+      "section": "v6 hybrid switching",
+      "name": "online mode no internet honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T045",
+      "section": "v6 hybrid switching",
+      "name": "disconnect transition",
+      "status": "PASSED"
+    },
+    {
+      "id": "T046",
+      "section": "v6 hybrid switching",
+      "name": "reconnect transition",
+      "status": "PASSED"
+    },
+    {
+      "id": "T047",
+      "section": "v6 offline tools",
+      "name": "translate en->ta phrase",
+      "status": "PASSED"
+    },
+    {
+      "id": "T048",
+      "section": "v6 offline tools",
+      "name": "translate ta->en",
+      "status": "PASSED"
+    },
+    {
+      "id": "T049",
+      "section": "v6 offline tools",
+      "name": "translate unknown marked",
+      "status": "PASSED"
+    },
+    {
+      "id": "T050",
+      "section": "v6 offline tools",
+      "name": "summarize extractive",
+      "status": "PASSED"
+    },
+    {
+      "id": "T051",
+      "section": "v6 offline tools",
+      "name": "convert km->miles",
+      "status": "PASSED"
+    },
+    {
+      "id": "T052",
+      "section": "v6 offline tools",
+      "name": "convert fahrenheit->celsius",
+      "status": "PASSED"
+    },
+    {
+      "id": "T053",
+      "section": "v6 offline tools",
+      "name": "convert incompatible null",
+      "status": "PASSED"
+    },
+    {
+      "id": "T054",
+      "section": "v6 offline tools",
+      "name": "percent",
+      "status": "PASSED"
+    },
+    {
+      "id": "T055",
+      "section": "v6 offline tools",
+      "name": "explain code python colon issue",
+      "status": "PASSED"
+    },
+    {
+      "id": "T056",
+      "section": "v6 offline tools",
+      "name": "explain code assignment-in-if",
+      "status": "PASSED"
+    },
+    {
+      "id": "T057",
+      "section": "v6 offline tools",
+      "name": "study plan",
+      "status": "PASSED"
+    },
+    {
+      "id": "T058",
+      "section": "v6 offline tools",
+      "name": "help topics",
+      "status": "PASSED"
+    },
+    {
+      "id": "T059",
+      "section": "v6 offline tools",
+      "name": "export conversation",
+      "status": "PASSED"
+    },
+    {
+      "id": "T060",
+      "section": "v6 offline tools",
+      "name": "storage estimate",
+      "status": "PASSED"
+    },
+    {
+      "id": "T061",
+      "section": "v6 offline tools",
+      "name": "csv median/stddev",
+      "status": "PASSED"
+    },
+    {
+      "id": "T062",
+      "section": "v6 offline tools",
+      "name": "fallback answers from local memory",
+      "status": "PASSED"
+    },
+    {
+      "id": "T063",
+      "section": "v6 offline tools",
+      "name": "fallback null when no match",
+      "status": "PASSED"
+    },
+    {
+      "id": "T064",
+      "section": "v6 core commands",
+      "name": "core translate command",
+      "status": "PASSED"
+    },
+    {
+      "id": "T065",
+      "section": "v6 core commands",
+      "name": "core convert command",
+      "status": "PASSED"
+    },
+    {
+      "id": "T066",
+      "section": "v6 core commands",
+      "name": "core percent command",
+      "status": "PASSED"
+    },
+    {
+      "id": "T067",
+      "section": "v6 core commands",
+      "name": "core offline status honest NOT_RUN path",
+      "status": "PASSED"
+    },
+    {
+      "id": "T068",
+      "section": "v6 flat-layout server (audit fix)",
+      "name": "flat server health v7.1",
+      "status": "PASSED"
+    },
+    {
+      "id": "T069",
+      "section": "v6 flat-layout server (audit fix)",
+      "name": "flat layout detected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T070",
+      "section": "v6 flat-layout server (audit fix)",
+      "name": "models api NOT_RUN honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T071",
+      "section": "v6 flat-layout server (audit fix)",
+      "name": "flat serves index",
+      "status": "PASSED"
+    },
+    {
+      "id": "T072",
+      "section": "v6 flat-layout server (audit fix)",
+      "name": "offline tool api translate",
+      "status": "PASSED"
+    },
+    {
+      "id": "T073",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto online healthy -> online",
+      "status": "PASSED"
+    },
+    {
+      "id": "T074",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto online health unknown -> online",
+      "status": "PASSED"
+    },
+    {
+      "id": "T075",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto online unhealthy + model -> local-llm",
+      "status": "PASSED"
+    },
+    {
+      "id": "T076",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto online unhealthy no model -> fallback",
+      "status": "PASSED"
+    },
+    {
+      "id": "T077",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto offline + model -> local-llm",
+      "status": "PASSED"
+    },
+    {
+      "id": "T078",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto offline no model -> fallback labelled",
+      "status": "PASSED"
+    },
+    {
+      "id": "T079",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto online no key -> online-research",
+      "status": "PASSED"
+    },
+    {
+      "id": "T080",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual offline respected despite healthy cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T081",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual offline no model -> fallback",
+      "status": "PASSED"
+    },
+    {
+      "id": "T082",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual online healthy -> online",
+      "status": "PASSED"
+    },
+    {
+      "id": "T083",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual online but offline -> error state",
+      "status": "PASSED"
+    },
+    {
+      "id": "T084",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual online unhealthy -> error state",
+      "status": "PASSED"
+    },
+    {
+      "id": "T085",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: manual online no key -> online-research",
+      "status": "PASSED"
+    },
+    {
+      "id": "T086",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto slow cloud + model -> local-llm",
+      "status": "PASSED"
+    },
+    {
+      "id": "T087",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: auto slow cloud no model stays online",
+      "status": "PASSED"
+    },
+    {
+      "id": "T088",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: privacy auto online healthy -> fallback",
+      "status": "PASSED"
+    },
+    {
+      "id": "T089",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: privacy auto online healthy + model -> local-llm",
+      "status": "PASSED"
+    },
+    {
+      "id": "T090",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router: privacy manual online refused -> fallback",
+      "status": "PASSED"
+    },
+    {
+      "id": "T091",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router unhealthy gives fallbackReason",
+      "status": "PASSED"
+    },
+    {
+      "id": "T092",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router forced-online-offline never claims cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T093",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router privacy refuses cloud+research explicitly",
+      "status": "PASSED"
+    },
+    {
+      "id": "T094",
+      "section": "v7 Smart AI Router v2 matrix",
+      "name": "router fallback label honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T095",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download starts idle",
+      "status": "PASSED"
+    },
+    {
+      "id": "T096",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download progress",
+      "status": "PASSED"
+    },
+    {
+      "id": "T097",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download pause",
+      "status": "PASSED"
+    },
+    {
+      "id": "T098",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "invalid transition rejected honestly",
+      "status": "PASSED"
+    },
+    {
+      "id": "T099",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download resume",
+      "status": "PASSED"
+    },
+    {
+      "id": "T100",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download cancel state",
+      "status": "PASSED"
+    },
+    {
+      "id": "T101",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download complete -> verifying",
+      "status": "PASSED"
+    },
+    {
+      "id": "T102",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "download verified -> ready",
+      "status": "PASSED"
+    },
+    {
+      "id": "T103",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "range header resume",
+      "status": "PASSED"
+    },
+    {
+      "id": "T104",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "range header fresh null",
+      "status": "PASSED"
+    },
+    {
+      "id": "T105",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "range header complete null",
+      "status": "PASSED"
+    },
+    {
+      "id": "T106",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "plan resume",
+      "status": "PASSED"
+    },
+    {
+      "id": "T107",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "plan corrupt restart",
+      "status": "PASSED"
+    },
+    {
+      "id": "T108",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "plan complete verify",
+      "status": "PASSED"
+    },
+    {
+      "id": "T109",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "range resume assembles exact bytes",
+      "status": "PASSED"
+    },
+    {
+      "id": "T110",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "sha256 matches node crypto",
+      "status": "PASSED"
+    },
+    {
+      "id": "T111",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "integrity first download records hash",
+      "status": "PASSED"
+    },
+    {
+      "id": "T112",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "integrity recorded hash matches later",
+      "status": "PASSED"
+    },
+    {
+      "id": "T113",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "integrity tampered hash rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T114",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "integrity catalog hash source",
+      "status": "PASSED"
+    },
+    {
+      "id": "T115",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "catalog has no fake official hash",
+      "status": "PASSED"
+    },
+    {
+      "id": "T116",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "select downloaded preferred model",
+      "status": "PASSED"
+    },
+    {
+      "id": "T117",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "select recommends smallest download",
+      "status": "PASSED"
+    },
+    {
+      "id": "T118",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "select none when incompatible",
+      "status": "PASSED"
+    },
+    {
+      "id": "T119",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "switch to downloaded ok",
+      "status": "PASSED"
+    },
+    {
+      "id": "T120",
+      "section": "v7 model manager (state/range/hash)",
+      "name": "switch to not-downloaded refused",
+      "status": "PASSED"
+    },
+    {
+      "id": "T121",
+      "section": "v7 encrypted memory",
+      "name": "encrypt payload shape",
+      "status": "PASSED"
+    },
+    {
+      "id": "T122",
+      "section": "v7 encrypted memory",
+      "name": "decrypt round-trip",
+      "status": "PASSED"
+    },
+    {
+      "id": "T123",
+      "section": "v7 encrypted memory",
+      "name": "wrong passphrase fails",
+      "status": "PASSED"
+    },
+    {
+      "id": "T124",
+      "section": "v7 encrypted memory",
+      "name": "tampered ciphertext fails authentication",
+      "status": "PASSED"
+    },
+    {
+      "id": "T125",
+      "section": "v7 encrypted memory",
+      "name": "raw-key round-trip",
+      "status": "PASSED"
+    },
+    {
+      "id": "T126",
+      "section": "v7 encrypted memory",
+      "name": "memory auto-tags",
+      "status": "PASSED"
+    },
+    {
+      "id": "T127",
+      "section": "v7 encrypted memory",
+      "name": "duplicate exact detected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T128",
+      "section": "v7 encrypted memory",
+      "name": "duplicate near detected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T129",
+      "section": "v7 encrypted memory",
+      "name": "different memory not duplicate",
+      "status": "PASSED"
+    },
+    {
+      "id": "T130",
+      "section": "v7 encrypted memory",
+      "name": "memory export/restore round-trip",
+      "status": "PASSED"
+    },
+    {
+      "id": "T131",
+      "section": "v7 encrypted memory",
+      "name": "memory restore checksum mismatch rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T132",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: orchestrator",
+      "status": "PASSED"
+    },
+    {
+      "id": "T133",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: conversation",
+      "status": "PASSED"
+    },
+    {
+      "id": "T134",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: voice",
+      "status": "PASSED"
+    },
+    {
+      "id": "T135",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: memory",
+      "status": "PASSED"
+    },
+    {
+      "id": "T136",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: research",
+      "status": "PASSED"
+    },
+    {
+      "id": "T137",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: browser",
+      "status": "PASSED"
+    },
+    {
+      "id": "T138",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: coding",
+      "status": "PASSED"
+    },
+    {
+      "id": "T139",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: task",
+      "status": "PASSED"
+    },
+    {
+      "id": "T140",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: reminder",
+      "status": "PASSED"
+    },
+    {
+      "id": "T141",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: data",
+      "status": "PASSED"
+    },
+    {
+      "id": "T142",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: security",
+      "status": "PASSED"
+    },
+    {
+      "id": "T143",
+      "section": "v7 agents: one real task each",
+      "name": "agent executes: verification",
+      "status": "PASSED"
+    },
+    {
+      "id": "T144",
+      "section": "v7 agents: one real task each",
+      "name": "trace only for executed agents",
+      "status": "PASSED"
+    },
+    {
+      "id": "T145",
+      "section": "v7 agents: one real task each",
+      "name": "verification honest UNVERIFIED",
+      "status": "PASSED"
+    },
+    {
+      "id": "T146",
+      "section": "v7 retry wrapper",
+      "name": "retry fail-once then succeed",
+      "status": "PASSED"
+    },
+    {
+      "id": "T147",
+      "section": "v7 retry wrapper",
+      "name": "permanent failure honest incomplete",
+      "status": "PASSED"
+    },
+    {
+      "id": "T148",
+      "section": "v7 retry wrapper",
+      "name": "research retries transient failure",
+      "status": "PASSED"
+    },
+    {
+      "id": "T149",
+      "section": "v7 retry wrapper",
+      "name": "research permanent failure not faked",
+      "status": "PASSED"
+    },
+    {
+      "id": "T150",
+      "section": "v7 voice helpers",
+      "name": "lang Tamil script",
+      "status": "PASSED"
+    },
+    {
+      "id": "T151",
+      "section": "v7 voice helpers",
+      "name": "lang English",
+      "status": "PASSED"
+    },
+    {
+      "id": "T152",
+      "section": "v7 voice helpers",
+      "name": "lang Tanglish",
+      "status": "PASSED"
+    },
+    {
+      "id": "T153",
+      "section": "v7 voice helpers",
+      "name": "lang mixed",
+      "status": "PASSED"
+    },
+    {
+      "id": "T154",
+      "section": "v7 voice helpers",
+      "name": "core lang detailed delegates",
+      "status": "PASSED"
+    },
+    {
+      "id": "T155",
+      "section": "v7 voice helpers",
+      "name": "tts clamped",
+      "status": "PASSED"
+    },
+    {
+      "id": "T156",
+      "section": "v7 voice helpers",
+      "name": "tts defaults on invalid",
+      "status": "PASSED"
+    },
+    {
+      "id": "T157",
+      "section": "v7 voice helpers",
+      "name": "tts rate alias + lang",
+      "status": "PASSED"
+    },
+    {
+      "id": "T158",
+      "section": "v7 image intelligence (local)",
+      "name": "image dimensions passthrough",
+      "status": "PASSED"
+    },
+    {
+      "id": "T159",
+      "section": "v7 image intelligence (local)",
+      "name": "image dominant colour",
+      "status": "PASSED"
+    },
+    {
+      "id": "T160",
+      "section": "v7 image intelligence (local)",
+      "name": "image brightness/contrast",
+      "status": "PASSED"
+    },
+    {
+      "id": "T161",
+      "section": "v7 image intelligence (local)",
+      "name": "image flat contrast zero",
+      "status": "PASSED"
+    },
+    {
+      "id": "T162",
+      "section": "v7 image intelligence (local)",
+      "name": "exif APP1 removed",
+      "status": "PASSED"
+    },
+    {
+      "id": "T163",
+      "section": "v7 image intelligence (local)",
+      "name": "exif strip keeps APP0+scan bytes",
+      "status": "PASSED"
+    },
+    {
+      "id": "T164",
+      "section": "v7 image intelligence (local)",
+      "name": "stripExifFromJpeg returns bytes",
+      "status": "PASSED"
+    },
+    {
+      "id": "T165",
+      "section": "v7 device profile",
+      "name": "device HIGH",
+      "status": "PASSED"
+    },
+    {
+      "id": "T166",
+      "section": "v7 device profile",
+      "name": "device LOW",
+      "status": "PASSED"
+    },
+    {
+      "id": "T167",
+      "section": "v7 device profile",
+      "name": "device UNKNOWN never high",
+      "status": "PASSED"
+    },
+    {
+      "id": "T168",
+      "section": "v7 device profile",
+      "name": "device HIGH limits larger",
+      "status": "PASSED"
+    },
+    {
+      "id": "T169",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "diagnostics summary honest warn",
+      "status": "PASSED"
+    },
+    {
+      "id": "T170",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "diagnostics required fail overall fail",
+      "status": "PASSED"
+    },
+    {
+      "id": "T171",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "core diagnostics delegates",
+      "status": "PASSED"
+    },
+    {
+      "id": "T172",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "model recovery missing",
+      "status": "PASSED"
+    },
+    {
+      "id": "T173",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "model recovery partial resumable",
+      "status": "PASSED"
+    },
+    {
+      "id": "T174",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "model recovery corrupt needs-redownload",
+      "status": "PASSED"
+    },
+    {
+      "id": "T175",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "session state restore round-trip",
+      "status": "PASSED"
+    },
+    {
+      "id": "T176",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "session state tamper rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T177",
+      "section": "v7 diagnostics + recovery helpers",
+      "name": "crash report redacts secrets",
+      "status": "PASSED"
+    },
+    {
+      "id": "T178",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "local prompt English rule",
+      "status": "PASSED"
+    },
+    {
+      "id": "T179",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "local prompt Tamil rule",
+      "status": "PASSED"
+    },
+    {
+      "id": "T180",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "local prompt Tanglish rule",
+      "status": "PASSED"
+    },
+    {
+      "id": "T181",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "local prompt capped",
+      "status": "PASSED"
+    },
+    {
+      "id": "T182",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "local prompt no-internet honesty",
+      "status": "PASSED"
+    },
+    {
+      "id": "T183",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "Talk tab Stop generating button",
+      "status": "PASSED"
+    },
+    {
+      "id": "T184",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "tryLocalChat uses system prompt",
+      "status": "PASSED"
+    },
+    {
+      "id": "T185",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "router cloud-fail tries on-device LLM",
+      "status": "PASSED"
+    },
+    {
+      "id": "T186",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "cold start fallback wording",
+      "status": "PASSED"
+    },
+    {
+      "id": "T187",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "native token batching",
+      "status": "PASSED"
+    },
+    {
+      "id": "T188",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "native RAM check before load",
+      "status": "PASSED"
+    },
+    {
+      "id": "T189",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "native arm64-only check",
+      "status": "PASSED"
+    },
+    {
+      "id": "T190",
+      "section": "v7.1 on-device LLM prompt/router",
+      "name": "diagnostic log export present",
+      "status": "PASSED"
+    },
+    {
+      "id": "T191",
+      "section": "v7.1 cloud backend deployability",
+      "name": "deployed-url test script checks health+login+chat",
+      "status": "PASSED"
+    },
+    {
+      "id": "T192",
+      "section": "v7.1 cloud backend deployability",
+      "name": "deployment guide flat path + cold start + ephemeral",
+      "status": "PASSED"
+    },
+    {
+      "id": "T193",
+      "section": "v7.1 cloud backend deployability",
+      "name": "render.yaml present, secrets sync:false",
+      "status": "PASSED"
+    },
+    {
+      "id": "T194",
+      "section": "v7.1 cloud backend deployability",
+      "name": ".env.example no real keys",
+      "status": "PASSED"
+    },
+    {
+      "id": "T195",
+      "section": "v7.1 cloud backend deployability",
+      "name": "cloud health ephemeral warning",
+      "status": "PASSED"
+    },
+    {
+      "id": "T196",
+      "section": "v7.1 cloud backend deployability",
+      "name": "CORS + rate limit in server",
+      "status": "PASSED"
+    },
+    {
+      "id": "T197",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake detector honest NOT_CONFIGURED",
+      "status": "PASSED"
+    },
+    {
+      "id": "T198",
+      "section": "v7.1 wake word plumbing",
+      "name": "no fake energy-threshold wake word",
+      "status": "PASSED"
+    },
+    {
+      "id": "T199",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake service visible notification + detection broadcast",
+      "status": "PASSED"
+    },
+    {
+      "id": "T200",
+      "section": "v7.1 wake word plumbing",
+      "name": "boot does not start mic service, notifies instead",
+      "status": "PASSED"
+    },
+    {
+      "id": "T201",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake toggle OFF by default in UI",
+      "status": "PASSED"
+    },
+    {
+      "id": "T202",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake bridge permission+battery+foreground handling",
+      "status": "PASSED"
+    },
+    {
+      "id": "T203",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake detected starts listening",
+      "status": "PASSED"
+    },
+    {
+      "id": "T204",
+      "section": "v7.1 wake word plumbing",
+      "name": "wake guide what Hari must supply",
+      "status": "PASSED"
+    },
+    {
+      "id": "T205",
+      "section": "v7.1 audit: honest statuses",
+      "name": "verification NOT_RUN on-device inference",
+      "status": "PASSED"
+    },
+    {
+      "id": "T206",
+      "section": "v7.1 audit: honest statuses",
+      "name": "verification NOT_RUN cloud live",
+      "status": "PASSED"
+    },
+    {
+      "id": "T207",
+      "section": "v7.1 audit: honest statuses",
+      "name": "verification wake NOT_RUN/NOT_CONFIGURED",
+      "status": "PASSED"
+    },
+    {
+      "id": "T208",
+      "section": "v7.1 audit: honest statuses",
+      "name": "dashboard PASSED only from generated file",
+      "status": "PASSED"
+    },
+    {
+      "id": "T209",
+      "section": "v7.1 audit: honest statuses",
+      "name": "wake background guard refuses, no crash path",
+      "status": "PASSED"
+    },
+    {
+      "id": "T210",
+      "section": "v7.1 audit: honest statuses",
+      "name": "wake toggle resets OFF when not configured",
+      "status": "PASSED"
+    },
+    {
+      "id": "T211",
+      "section": "v7 eval harness",
+      "name": "eval keyword accuracy honest range",
+      "status": "PASSED"
+    },
+    {
+      "id": "T212",
+      "section": "v7 eval harness",
+      "name": "eval grounded answers",
+      "status": "PASSED"
+    },
+    {
+      "id": "T213",
+      "section": "v7 eval harness",
+      "name": "eval ungrounded not invented",
+      "status": "PASSED"
+    },
+    {
+      "id": "T214",
+      "section": "v7 eval harness",
+      "name": "eval context retention",
+      "status": "PASSED"
+    },
+    {
+      "id": "T215",
+      "section": "v7 eval harness",
+      "name": "eval Tamil quality",
+      "status": "PASSED"
+    },
+    {
+      "id": "T216",
+      "section": "v7 eval harness",
+      "name": "eval speed measured",
+      "status": "PASSED"
+    },
+    {
+      "id": "T217",
+      "section": "v7 eval harness",
+      "name": "eval mock cloud labelled",
+      "status": "PASSED"
+    },
+    {
+      "id": "T218",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "UI version marker v7.1",
+      "status": "PASSED"
+    },
+    {
+      "id": "T219",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "UI hybrid bar + offline card",
+      "status": "PASSED"
+    },
+    {
+      "id": "T220",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "UI wake word honest note",
+      "status": "PASSED"
+    },
+    {
+      "id": "T221",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "apple touch icon meta",
+      "status": "PASSED"
+    },
+    {
+      "id": "T222",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "safe-area viewport",
+      "status": "PASSED"
+    },
+    {
+      "id": "T223",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab talk",
+      "status": "PASSED"
+    },
+    {
+      "id": "T224",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab voices",
+      "status": "PASSED"
+    },
+    {
+      "id": "T225",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab agents",
+      "status": "PASSED"
+    },
+    {
+      "id": "T226",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab memory",
+      "status": "PASSED"
+    },
+    {
+      "id": "T227",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab tasks",
+      "status": "PASSED"
+    },
+    {
+      "id": "T228",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "tab settings",
+      "status": "PASSED"
+    },
+    {
+      "id": "T229",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "girlfriend consent UI",
+      "status": "PASSED"
+    },
+    {
+      "id": "T230",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "manifest standalone + maskable",
+      "status": "PASSED"
+    },
+    {
+      "id": "T231",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "icon icon-192.png",
+      "status": "PASSED"
+    },
+    {
+      "id": "T232",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "icon icon-512.png",
+      "status": "PASSED"
+    },
+    {
+      "id": "T233",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "icon icon-maskable-512.png",
+      "status": "PASSED"
+    },
+    {
+      "id": "T234",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "icon apple-touch-icon.png",
+      "status": "PASSED"
+    },
+    {
+      "id": "T235",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "SW push preserved + offline cache",
+      "status": "PASSED"
+    },
+    {
+      "id": "T236",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "continuous talk + interruption",
+      "status": "PASSED"
+    },
+    {
+      "id": "T237",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "VAD silence detection",
+      "status": "PASSED"
+    },
+    {
+      "id": "T238",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "sentence-chunked TTS",
+      "status": "PASSED"
+    },
+    {
+      "id": "T239",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "approval dialog wiring",
+      "status": "PASSED"
+    },
+    {
+      "id": "T240",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "proactive off by default",
+      "status": "PASSED"
+    },
+    {
+      "id": "T241",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "Android package/version",
+      "status": "PASSED"
+    },
+    {
+      "id": "T242",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "Android mic+notification+fg service",
+      "status": "PASSED"
+    },
+    {
+      "id": "T243",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "iOS project source exists",
+      "status": "PASSED"
+    },
+    {
+      "id": "T244",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "iOS mic/speech usage strings",
+      "status": "PASSED"
+    },
+    {
+      "id": "T245",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file Dockerfile",
+      "status": "PASSED"
+    },
+    {
+      "id": "T246",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file docker-compose.yml",
+      "status": "PASSED"
+    },
+    {
+      "id": "T247",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file render.yaml",
+      "status": "PASSED"
+    },
+    {
+      "id": "T248",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file Procfile",
+      "status": "PASSED"
+    },
+    {
+      "id": "T249",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file START-HP-AI-ASSISTANT.bat",
+      "status": "PASSED"
+    },
+    {
+      "id": "T250",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file production/postgres-schema.sql",
+      "status": "PASSED"
+    },
+    {
+      "id": "T251",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file production/pgvector-setup.sql",
+      "status": "PASSED"
+    },
+    {
+      "id": "T252",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "deploy file production/docker-compose.postgres.yml",
+      "status": "PASSED"
+    },
+    {
+      "id": "T253",
+      "section": "Frontend / PWA / iOS / Android static",
+      "name": "bat checks node + zip + port 5015",
+      "status": "PASSED"
+    },
+    {
+      "id": "T254",
+      "section": "Backend API",
+      "name": "health v7.1 + AI configured(mock)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T255",
+      "section": "Backend API",
+      "name": "ready",
+      "status": "PASSED"
+    },
+    {
+      "id": "T256",
+      "section": "Backend API",
+      "name": "status honest cloning NOT_CONFIGURED",
+      "status": "PASSED"
+    },
+    {
+      "id": "T257",
+      "section": "Backend API",
+      "name": "security headers",
+      "status": "PASSED"
+    },
+    {
+      "id": "T258",
+      "section": "Backend API",
+      "name": "frontend served same port",
+      "status": "PASSED"
+    },
+    {
+      "id": "T259",
+      "section": "Backend API",
+      "name": "chat via mock provider",
+      "status": "PASSED"
+    },
+    {
+      "id": "T260",
+      "section": "Backend API",
+      "name": "agent task executed",
+      "status": "PASSED"
+    },
+    {
+      "id": "T261",
+      "section": "Backend API",
+      "name": "agent fallback to cloud mock",
+      "status": "PASSED"
+    },
+    {
+      "id": "T262",
+      "section": "Backend API",
+      "name": "approval gate via API",
+      "status": "PASSED"
+    },
+    {
+      "id": "T263",
+      "section": "Backend API",
+      "name": "audit log recorded",
+      "status": "PASSED"
+    },
+    {
+      "id": "T264",
+      "section": "Backend API",
+      "name": "reminder create (v3 API)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T265",
+      "section": "Backend API",
+      "name": "reminder snooze",
+      "status": "PASSED"
+    },
+    {
+      "id": "T266",
+      "section": "Backend API",
+      "name": "reminder cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "T267",
+      "section": "Backend API",
+      "name": "task create",
+      "status": "PASSED"
+    },
+    {
+      "id": "T268",
+      "section": "Backend API",
+      "name": "memory create",
+      "status": "PASSED"
+    },
+    {
+      "id": "T269",
+      "section": "Backend API",
+      "name": "memory TF-IDF search API",
+      "status": "PASSED"
+    },
+    {
+      "id": "T270",
+      "section": "Backend API",
+      "name": "project note create",
+      "status": "PASSED"
+    },
+    {
+      "id": "T271",
+      "section": "Backend API",
+      "name": "project snapshot first",
+      "status": "PASSED"
+    },
+    {
+      "id": "T272",
+      "section": "Backend API",
+      "name": "project change detection",
+      "status": "PASSED"
+    },
+    {
+      "id": "T273",
+      "section": "Backend API",
+      "name": "girlfriend consent rejected without permission",
+      "status": "PASSED"
+    },
+    {
+      "id": "T274",
+      "section": "Backend API",
+      "name": "girlfriend profile saved with consent",
+      "status": "PASSED"
+    },
+    {
+      "id": "T275",
+      "section": "Backend API",
+      "name": "voice preview decrypts original",
+      "status": "PASSED"
+    },
+    {
+      "id": "T276",
+      "section": "Backend API",
+      "name": "fake audio rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T277",
+      "section": "Backend API",
+      "name": "cloned speak NOT_CONFIGURED honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T278",
+      "section": "Backend API",
+      "name": "voice profile delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "T279",
+      "section": "Backend API",
+      "name": "voice file removed from disk",
+      "status": "PASSED"
+    },
+    {
+      "id": "T280",
+      "section": "Backend API",
+      "name": "JS sandbox output",
+      "status": "PASSED"
+    },
+    {
+      "id": "T281",
+      "section": "Backend API",
+      "name": "JS sandbox timeout",
+      "status": "PASSED"
+    },
+    {
+      "id": "T282",
+      "section": "Backend API",
+      "name": "JS sandbox no process",
+      "status": "PASSED"
+    },
+    {
+      "id": "T283",
+      "section": "Backend API",
+      "name": "JS sandbox no require",
+      "status": "PASSED"
+    },
+    {
+      "id": "T284",
+      "section": "Backend API",
+      "name": "code error explanation",
+      "status": "PASSED"
+    },
+    {
+      "id": "T285",
+      "section": "Backend API",
+      "name": "Python restricted runner",
+      "status": "PASSED"
+    },
+    {
+      "id": "T286",
+      "section": "Backend API",
+      "name": "Python blocked imports",
+      "status": "PASSED"
+    },
+    {
+      "id": "T287",
+      "section": "Backend API",
+      "name": "Python timeout",
+      "status": "PASSED"
+    },
+    {
+      "id": "T288",
+      "section": "Backend API",
+      "name": "browser SSRF blocked",
+      "status": "PASSED"
+    },
+    {
+      "id": "T289",
+      "section": "Backend API",
+      "name": "browser extract title/text",
+      "status": "PASSED"
+    },
+    {
+      "id": "T290",
+      "section": "Backend API",
+      "name": "prompt injection stripped+flagged",
+      "status": "PASSED"
+    },
+    {
+      "id": "T291",
+      "section": "Backend API",
+      "name": "injection guard unit",
+      "status": "PASSED"
+    },
+    {
+      "id": "T292",
+      "section": "Backend API",
+      "name": "push payload encrypted format",
+      "status": "PASSED"
+    },
+    {
+      "id": "T293",
+      "section": "Backend API",
+      "name": "job queued",
+      "status": "PASSED"
+    },
+    {
+      "id": "T294",
+      "section": "Backend API",
+      "name": "job completed by worker",
+      "status": "PASSED"
+    },
+    {
+      "id": "T295",
+      "section": "Backend API",
+      "name": "manual backup",
+      "status": "PASSED"
+    },
+    {
+      "id": "T296",
+      "section": "Backend API",
+      "name": "backup listed",
+      "status": "PASSED"
+    },
+    {
+      "id": "T297",
+      "section": "Backend API",
+      "name": "monitor dashboard data",
+      "status": "PASSED"
+    },
+    {
+      "id": "T298",
+      "section": "Backend API",
+      "name": "proactive off by default",
+      "status": "PASSED"
+    },
+    {
+      "id": "T299",
+      "section": "Backend API",
+      "name": "per-agent permission blocks",
+      "status": "PASSED"
+    },
+    {
+      "id": "T300",
+      "section": "Backend API",
+      "name": "execution history persisted",
+      "status": "PASSED"
+    },
+    {
+      "id": "T301",
+      "section": "Backend API",
+      "name": "scheduler create",
+      "status": "PASSED"
+    },
+    {
+      "id": "T302",
+      "section": "Backend API",
+      "name": "push NOT_CONFIGURED honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T303",
+      "section": "Backend API",
+      "name": "KB TXT upload + chunking",
+      "status": "PASSED"
+    },
+    {
+      "id": "T304",
+      "section": "Backend API",
+      "name": "KB TF-IDF search",
+      "status": "PASSED"
+    },
+    {
+      "id": "T305",
+      "section": "Backend API",
+      "name": "KB grounded answer with source",
+      "status": "PASSED"
+    },
+    {
+      "id": "T306",
+      "section": "Backend API",
+      "name": "KB honest not-found",
+      "status": "PASSED"
+    },
+    {
+      "id": "T307",
+      "section": "Backend API",
+      "name": "quiz generated from document",
+      "status": "PASSED"
+    },
+    {
+      "id": "T308",
+      "section": "Backend API",
+      "name": "study progress saved",
+      "status": "PASSED"
+    },
+    {
+      "id": "T309",
+      "section": "Backend API",
+      "name": "study accuracy",
+      "status": "PASSED"
+    },
+    {
+      "id": "T310",
+      "section": "Backend API",
+      "name": "revision plan spaced",
+      "status": "PASSED"
+    },
+    {
+      "id": "T311",
+      "section": "Backend API",
+      "name": "PDF text-layer extraction",
+      "status": "PASSED"
+    },
+    {
+      "id": "T312",
+      "section": "Backend API",
+      "name": "scanned PDF honest no-OCR",
+      "status": "PASSED"
+    },
+    {
+      "id": "T313",
+      "section": "Backend API",
+      "name": "calendar event create",
+      "status": "PASSED"
+    },
+    {
+      "id": "T314",
+      "section": "Backend API",
+      "name": "calendar ICS export",
+      "status": "PASSED"
+    },
+    {
+      "id": "T315",
+      "section": "Backend API",
+      "name": "calendar ICS import",
+      "status": "PASSED"
+    },
+    {
+      "id": "T316",
+      "section": "Backend API",
+      "name": "code file save",
+      "status": "PASSED"
+    },
+    {
+      "id": "T317",
+      "section": "Backend API",
+      "name": "security agent check",
+      "status": "PASSED"
+    },
+    {
+      "id": "T318",
+      "section": "Backend API",
+      "name": "feedback recorded",
+      "status": "PASSED"
+    },
+    {
+      "id": "T319",
+      "section": "Backend API",
+      "name": "usage tracking (mock tokens null-safe)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T320",
+      "section": "Backend API",
+      "name": "notification inbox",
+      "status": "PASSED"
+    },
+    {
+      "id": "T321",
+      "section": "Backend API",
+      "name": "KB document delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "T322",
+      "section": "Backend API",
+      "name": "companion tone detection labelled",
+      "status": "PASSED"
+    },
+    {
+      "id": "T323",
+      "section": "Backend API",
+      "name": "health v7 engine status",
+      "status": "PASSED"
+    },
+    {
+      "id": "T324",
+      "section": "Backend API",
+      "name": "CSP header",
+      "status": "PASSED"
+    },
+    {
+      "id": "T325",
+      "section": "Backend API",
+      "name": "referrer + frame headers",
+      "status": "PASSED"
+    },
+    {
+      "id": "T326",
+      "section": "Backend API",
+      "name": "cloud health healthy (mock)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T327",
+      "section": "Backend API",
+      "name": "cloud health unhealthy (mock) with retry",
+      "status": "PASSED"
+    },
+    {
+      "id": "T328",
+      "section": "Backend API",
+      "name": "cloud health recovers (mock)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T329",
+      "section": "Backend API",
+      "name": "SSE stream provider chunks labelled cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T330",
+      "section": "Backend API",
+      "name": "SSE privacy mode labelled fallback, no cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T331",
+      "section": "Backend API",
+      "name": "privacy mode refuses cloud chat",
+      "status": "PASSED"
+    },
+    {
+      "id": "T332",
+      "section": "Backend API",
+      "name": "privacy off allows cloud chat (mock)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T333",
+      "section": "Backend API",
+      "name": "privacy mode refuses research",
+      "status": "PASSED"
+    },
+    {
+      "id": "T334",
+      "section": "Backend API",
+      "name": "privacy agent fallback honest, no cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T335",
+      "section": "Backend API",
+      "name": "privacy mode refuses browser fetch",
+      "status": "PASSED"
+    },
+    {
+      "id": "T336",
+      "section": "Backend API",
+      "name": "vision forwards to provider (mock) + strips EXIF",
+      "status": "PASSED"
+    },
+    {
+      "id": "T337",
+      "section": "Backend API",
+      "name": "vision fake image rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T338",
+      "section": "Backend API",
+      "name": "vision privacy refused",
+      "status": "PASSED"
+    },
+    {
+      "id": "T339",
+      "section": "Backend API",
+      "name": "upload exe rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T340",
+      "section": "Backend API",
+      "name": "upload renamed executable rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T341",
+      "section": "Backend API",
+      "name": "upload fake pdf rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T342",
+      "section": "Backend API",
+      "name": "upload size cap unit",
+      "status": "PASSED"
+    },
+    {
+      "id": "T343",
+      "section": "Backend API",
+      "name": "session token expiry unit",
+      "status": "PASSED"
+    },
+    {
+      "id": "T344",
+      "section": "Backend API",
+      "name": "injection guard strengthened",
+      "status": "PASSED"
+    },
+    {
+      "id": "T345",
+      "section": "Backend API",
+      "name": "diagnostics endpoint real checks",
+      "status": "PASSED"
+    },
+    {
+      "id": "T346",
+      "section": "Backend API",
+      "name": "crash report stored locally",
+      "status": "PASSED"
+    },
+    {
+      "id": "T347",
+      "section": "Backend API",
+      "name": "error log export redacted",
+      "status": "PASSED"
+    },
+    {
+      "id": "T348",
+      "section": "Backend API",
+      "name": "crash report size capped",
+      "status": "PASSED"
+    },
+    {
+      "id": "T349",
+      "section": "Backend API",
+      "name": "recovery backup created",
+      "status": "PASSED"
+    },
+    {
+      "id": "T350",
+      "section": "Backend API",
+      "name": "recovery restore round-trip",
+      "status": "PASSED"
+    },
+    {
+      "id": "T351",
+      "section": "Backend API",
+      "name": "migration applies + schema version",
+      "status": "PASSED"
+    },
+    {
+      "id": "T352",
+      "section": "Backend API",
+      "name": "migration failure rolls back data",
+      "status": "PASSED"
+    },
+    {
+      "id": "T353",
+      "section": "Backend API",
+      "name": "LIVE research Wikipedia/DDG",
+      "status": "PASSED"
+    },
+    {
+      "id": "T354",
+      "section": "Auth",
+      "name": "auth blocks unauthenticated",
+      "status": "PASSED"
+    },
+    {
+      "id": "T355",
+      "section": "Auth",
+      "name": "auth wrong password rejected",
+      "status": "PASSED"
+    },
+    {
+      "id": "T356",
+      "section": "Auth",
+      "name": "auth login sets session cookie",
+      "status": "PASSED"
+    },
+    {
+      "id": "T357",
+      "section": "Auth",
+      "name": "auth session works",
+      "status": "PASSED"
+    },
+    {
+      "id": "T358",
+      "section": "Auth",
+      "name": "chat NOT_CONFIGURED without key (no fake AI)",
+      "status": "PASSED"
+    },
+    {
+      "id": "T359",
+      "section": "Auth",
+      "name": "cloud health NOT_CONFIGURED honest",
+      "status": "PASSED"
+    },
+    {
+      "id": "T360",
+      "section": "Auth",
+      "name": "SSE fallback labelled not cloud",
+      "status": "PASSED"
+    },
+    {
+      "id": "T361",
+      "section": "Auth",
+      "name": "vision NOT_CONFIGURED honest, no fake description",
+      "status": "PASSED"
+    },
+    {
+      "id": "T362",
+      "section": "Auth",
+      "name": "diagnostics warns NOT_CONFIGURED provider",
+      "status": "PASSED"
+    }
+  ],
+  "integrity": {
+    "algorithm": "Ed25519 signature over SHA-256(results + full test logs)",
+    "logSha256": "5d667c0d580b9cc1829b91d8264fd065d495de6cfcabf92856eb64cc302128bf",
+    "resultsSha256": "b5a39a3e2049ad760b0e1c00ae1d77990a9841fe30dd43f112dd35bdd5dbd0b4",
+    "signature": "9sHChydI3lKMtGZqjZxSqfJ6SRRVvEIyRk8nKDzHHqCUjeOzAUqP541/DrUGtpfyr9B9Dc4ieEVFY7bC0VdeAg==",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmyc+5ds+mtPypcwADaaGO+qHQsCoj/HJ/QIMRmAO3dM=\n-----END PUBLIC KEY-----\n",
+    "verifyWith": "node tests/verify-verification.js"
+  }
+}
