@@ -626,14 +626,14 @@ async function research(query) {
   const q = encodeURIComponent(query);
   try {
     const res = await fetchWithRetry(`https://en.wikipedia.org/api/rest_v1/page/summary/${q}`,
-      { headers: { "User-Agent": "HP-Voice-Assistant/10.0.0-phase5f (personal project)" } }, 12000, 1);
+      { headers: { "User-Agent": "HP-Voice-Assistant/10.0.0-phase5f.1 (personal project)" } }, 12000, 1);
     if (res.ok) {
       const data = await res.json();
       if (data.extract) return { summary: data.extract, url: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${q}`, source: "Wikipedia (LIVE)" };
     }
   } catch { /* fall through */ }
   const res2 = await fetchWithRetry(`https://api.duckduckgo.com/?q=${q}&format=json&no_html=1`,
-    { headers: { "User-Agent": "HP-Voice-Assistant/10.0.0-phase5f (personal project)" } }, 12000, 1);
+    { headers: { "User-Agent": "HP-Voice-Assistant/10.0.0-phase5f.1 (personal project)" } }, 12000, 1);
   if (!res2.ok) throw new Error(`search service HTTP ${res2.status}`);
   const ddg = await res2.json();
   const summary = ddg.AbstractText || ddg.Answer || (ddg.RelatedTopics?.[0]?.Text) || "";
@@ -1123,7 +1123,7 @@ async function browserFetch(url) {
   if (!["http:", "https:"].includes(parsed.protocol)) throw Object.assign(new Error("Only http/https URLs are allowed."), { status: 400 });
   if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(parsed.hostname))
     throw Object.assign(new Error("Private/local addresses are blocked for safety (SSRF protection)."), { status: 400 });
-  const res = await fetchWithRetry(parsed.href, { headers: { "User-Agent": "HP-AI-Assistant/10.0.0-phase5f (personal research agent; read-only)" } }, 15000, 1);
+  const res = await fetchWithRetry(parsed.href, { headers: { "User-Agent": "HP-AI-Assistant/10.0.0-phase5f.1 (personal research agent; read-only)" } }, 15000, 1);
   if (!res.ok) throw Object.assign(new Error(`Page returned HTTP ${res.status}.`), { status: 502 });
   const html = (await res.text()).slice(0, 1024 * 1024);
   return extractReadable(html, parsed.href);
@@ -3263,7 +3263,7 @@ function createServer() {
           accounts: { status: "WORKING", google: googleConfig().configured ? "CONFIGURED" : "NOT_CONFIGURED" },
           googleWorkspace: googleStatus(user), github: githubStatus(user),
           voiceAdapters: voiceAdapterStatus(),
-          voiceCloning: { status: voice.configured ? "CONFIGURED" : "NOT_CONFIGURED", voiceIdSet: voice.voiceIdSet, encryptionAtRest: voice.encryption },
+          voiceCloning: { status: voice.configured ? "CONFIGURED" : "NOT_CONFIGURED", provider: voice.provider, voiceIdSet: voice.voiceIdSet, encryptionAtRest: voice.encryption, elevenLabs: voice.provider === "elevenlabs" ? "CONFIGURED" : "NOT_CONFIGURED (paid cloning, budget \u20B90)", indicF5: "NOT_CONFIGURED (experimental, not installed)", freeTtsIsCloning: false },
           push: { status: pushConfigured() ? "CONFIGURED" : "NOT_CONFIGURED" },
           notifications: { localAndroid: "WORKING (on-device Android alarms, permission required)",
             cloudPush: pushConfigured() ? "CONFIGURED" : "NOT_CONFIGURED",
@@ -3713,8 +3713,11 @@ function createServer() {
           } catch (e) { return sendJson(res, 500, { error: e.message }); }
         }
         if (req.method === "POST" && voiceMatch[2] === "/prefer") {
-          for (const p of userRows("voiceProfiles", user)) store.update("voiceProfiles", p.id, { preferred: p.id === id });
-          return sendJson(res, 200, { ok: true });
+          const body = await readBody(req, 65536).catch(() => ({}));
+          const want = body.preferred !== false;
+          for (const p of userRows("voiceProfiles", user))
+            store.update("voiceProfiles", p.id, { preferred: want && p.id === id });
+          return sendJson(res, 200, { ok: true, preferred: want ? id : null });
         }
         if (req.method === "POST" && voiceMatch[2] === "/samples") {
           const body = await readBody(req, 20 * 1024 * 1024);
@@ -4658,7 +4661,7 @@ function createServer() {
         if (!m) return sendJson(res, 400, { error: "Provide a public GitHub repo URL like https://github.com/owner/repo" });
         try {
           const res2 = await fetchWithRetry(`https://api.github.com/repos/${m[1]}/${m[2].replace(/\.git$/, "")}`,
-            { headers: { "User-Agent": "HP-AI-Assistant/10.0.0-phase5f", "Accept": "application/vnd.github+json" } }, 12000, 0);
+            { headers: { "User-Agent": "HP-AI-Assistant/10.0.0-phase5f.1", "Accept": "application/vnd.github+json" } }, 12000, 0);
           if (!res2.ok) return sendJson(res, 502, { error: "GitHub API HTTP " + res2.status + " (private repo or not found). HP does not handle GitHub credentials." });
           const repo = await res2.json();
           return sendJson(res, 200, { name: repo.full_name, description: repo.description, stars: repo.stargazers_count,
